@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideathon: New Machine Logics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0b1e;
+            --secondary-bg: #1a1b2e;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b3c7;
+            --text-muted: #6b7280;
+            --accent-blue: #4f46e5;
+            --gradient-sphere: radial-gradient(circle at 30% 40%, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            --section-spacing: 8rem;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            background: rgba(10, 11, 30, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 2px solid var(--text-primary);
+            padding: 0.5rem 1rem;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .cta-nav {
+            background: transparent;
+            border: 1px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 0.7rem 1.5rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .cta-nav:hover {
+            background: var(--text-primary);
+            color: var(--primary-bg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-sphere {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--gradient-sphere);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.8;
+            z-index: 1;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 400;
+        }
+
+        .hero-nav {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .nav-bracket {
+            border: 2px solid var(--text-primary);
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--text-primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .nav-bracket::before,
+        .nav-bracket::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--text-primary);
+        }
+
+        .nav-bracket::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .nav-bracket::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Sections */
+        section {
+            padding: var(--section-spacing) 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .section-content {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* Challenge Grid */
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .challenge-card {
+            background: rgba(26, 27, 46, 0.5);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(26, 27, 46, 0.8);
+        }
+
+        .challenge-number {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .challenge-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .challenge-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Submission Types */
+        .submission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .submission-card {
+            background: rgba(26, 27, 46, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .submission-card:hover {
+            background: rgba(26, 27, 46, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .submission-card h4 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 1000px;
+            margin: 5rem auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #ff6b6b, #4ecdc4, #45b7d1);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(26, 27, 46, 0.5);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+        }
+
+        .timeline-marker {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-sphere);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .timeline-phase {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Info Sections */
+        .info-section {
+            background: rgba(26, 27, 46, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: rgba(26, 27, 46, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 5rem;
+            margin: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-sphere);
+            opacity: 0.05;
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--text-primary);
+            color: var(--primary-bg);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            :root {
+                --section-spacing: 4rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-sphere {
+                width: 400px;
+                height: 400px;
+            }
+
+            .challenge-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 80px;
+            }
+
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .timeline-marker {
+                position: absolute;
+                left: 0;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">IDEATHON</div>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#about">CHALLENGE</a></li>
+                        <li><a href="#submit">SUBMIT</a></li>
+                        <li><a href="#timeline">TIMELINE</a></li>
+                        <li><a href="#apply">APPLY</a></li>
+                    </ul>
+                </nav>
+                <a href="#apply" class="cta-nav">JOIN NOW</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-sphere"></div>
+        <div class="hero-content">
+            <h1>New Machine<br>Logics</h1>
+            <p class="hero-subtitle">An open call for bold ideas that challenge today's dominant technological logics. Imagine machines as partners in evolving our collective intelligence.</p>
+        </div>
+        <a href="#about" class="nav-bracket">EXPLORE</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">What is this?</h2>
+            <div class="section-content">
+                <p>Ideathon is an open call for bold ideas that challenge today's dominant technological logics. We invite you to imagine machines not as tools of control, extraction, or optimisation, but as partners in evolving our collective intelligence.</p>
+                <br>
+                <p>This is the first step in building a global R&D portfolio for alternative human–machine futures. Selected ideas will be supported to grow into prototypes and, eventually, into real-world solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge Section -->
+    <section class="fade-in">
+        <div class="container">
+            <h2 class="section-title">The Challenge</h2>
+            <div class="challenge-grid">
+                <div class="challenge-card">
+                    <div class="challenge-number">01 — SUB-THEME</div>
+                    <h3 class="challenge-title">From Universalising → Hyperlocal & Situated</h3>
+                    <p class="challenge-description">Today's systems often universalise: flattening difference and imposing global norms. We are looking for logics where machines help support hyperlocal initiatives, situated practices, and local knowledge generation.</p>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-number">02 — SUB-THEME</div>
+                    <h3 class="challenge-title">From Control & Efficiency → Care & Tenderness</h3>
+                    <p class="challenge-description">Prevailing systems privilege speed, scale, and optimisation. What if machines were designed to cultivate relational capacities—of care, trust, and (mutual) learning?</p>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-number">03 — SUB-THEME</div>
+                    <h3 class="challenge-title">From Individual Intelligence → Collective Intelligence</h3>
+                    <p class="challenge-description">Rather than amplifying only individual intelligence, machines could strengthen collective sensemaking—enabling shared memory, coordination, distributed problem-solving, and collective action.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submission Section -->
+    <section id="submit" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">What to Submit</h2>
+            <div class="section-content">
+                <p>We invite participants to submit accessible, public-facing representations of their ideas. Submissions should be engaging, clear, and imaginative. We're not asking for academic papers—we want ideas that inspire.</p>
+            </div>
+            <div class="submission-grid">
+                <div class="submission-card">
+                    <h4>Short Videos or Explainers</h4>
+                </div>
+                <div class="submission-card">
+                    <h4>Posters or Visual Narratives</h4>
+                </div>
+                <div class="submission-card">
+                    <h4>Interactive Mock-ups or Demos</h4>
+                </div>
+                <div class="submission-card">
+                    <h4>Other Creative Formats</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who Can Apply -->
+    <div class="info-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Who can apply?</h2>
+            <div class="section-content">
+                <p><strong>Anyone.</strong> Students, activists, start-ups, researchers, artists, technologists, cross-disciplinary teams, or simply curious individuals.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Join -->
+    <div class="info-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Why join?</h2>
+            <div class="section-content">
+                <p>Shape the demand-space for new human–machine futures • Connect with a global community of thinkers, makers, and innovators • Gain visibility, mentorship, and a pathway into future prototyping and accelerator phases</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Timeline & Next Steps</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase One</div>
+                        <h3 class="timeline-title">Ideathon (online)</h3>
+                        <p>Submit your idea, gain visibility, and compete for small cash prizes.</p>
+                    </div>
+                    <div class="timeline-marker">1</div>
+                    <div style="width: 45%;"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase Two</div>
+                        <h3 class="timeline-title">Prototyping Sprint (in-person)</h3>
+                        <p>Selected teams receive travel, stipend, and mentorship to build prototypes.</p>
+                    </div>
+                    <div class="timeline-marker">2</div>
+                    <div style="width: 45%;"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-phase">Phase Three</div>
+                        <h3 class="timeline-title">Accelerator</h3>
+                        <p>The strongest prototypes evolve into MVPs with extended support and visibility to funders and adopters.</p>
+                    </div>
+                    <div class="timeline-marker">3</div>
+                    <div style="width: 45%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="apply" class="cta-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Ready to Shape the Future?</h2>
+            <p class="section-content">Join us in reimagining the relationship between humans and machines.</p>
+            <a href="#" class="cta-button">Submit Your Idea</a>
+            <p style="margin-top: 2rem; color: var(--text-muted); position: relative; z-index: 10;">[Application link & deadline will be added here]</p>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start',
+                        offset: -100
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Parallax effect for hero sphere
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const sphere = document.querySelector('.hero-sphere');
+            if (sphere) {
+                sphere.style.transform = `translate(-50%, -50%) translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
